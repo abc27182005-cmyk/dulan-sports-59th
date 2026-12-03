@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>臺東縣立都蘭國中59週年校慶運動會(暨東河鄉國中小田徑邀請賽) 成績系統</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --school-navy: #0f2c59;
+      --school-blue: #1d4ed8;
+      --school-red: #dc2626;
+    }
+    body {
+      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 260px);
+      font-family: "微軟正黑體", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      color: #1e293b;
+      padding-bottom: 36px;
+    }
+    .header-banner {
+      background: linear-gradient(135deg, var(--school-navy) 0%, var(--school-blue) 100%);
+      border-bottom: 4px solid var(--school-red);
+      border-radius: 14px;
+      padding: 20px 26px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 44, 89, 0.16);
+    }
+    .school-crest {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 6px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+    .header-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .header-subtitle {
+      font-size: 1.08rem;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+    .nav-pills .nav-link {
+      font-weight: 700;
+      font-size: 1.22rem;
+      padding: 12px 16px;
+      color: var(--school-navy);
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      margin: 0 4px;
+    }
+    .nav-pills .nav-link.active {
+      background-color: var(--school-navy);
+      border-color: var(--school-navy);
+      color: #ffffff;
+    }
+    .btn-admin {
+      background-color: #f59e0b !important;
+      color: #0f172a !important;
+      border-color: #d97706 !important;
+    }
+    #prize-tab {
+      color: #15803d;
+    }
+    #prize-tab.active {
+      background-color: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    .prize-sub-pills .nav-link {
+      font-size: 1.15rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 2px solid #94a3b8;
+      color: #1e293b;
+      background: #ffffff;
+      font-weight: 800;
+    }
+    .prize-sub-pills .nav-link.active {
+      background: #0f2c59;
+      border-color: #0f2c59;
+      color: #ffffff;
+    }
+    .table-container {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 12px;
+      border-top: 4px solid var(--school-navy);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      overflow-x: auto;
+    }
+    .table th {
+      font-size: 1.18rem;
+      padding: 14px 10px;
+      font-weight: 700;
+    }
+    .table td {
+      font-size: 1.18rem;
+      padding: 13px 10px;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+    .winner-name {
+      font-size: 1.32rem !important;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .score-sub {
+      font-size: 1.08rem !important;
+      color: #334155 !important;
+    }
+    .prize-tag {
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 1.18rem;
+    }
+    .record-text {
+      color: #1d4ed8;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+    .item-cell {
+      font-size: 1.3rem !important;
+      font-weight: 800;
+      color: var(--school-navy);
+    }
+    .edit-btn {
+      cursor: pointer;
+      opacity: 0.75;
+      font-size: 1.08rem;
+      text-decoration: none;
+      margin-left: 6px;
+    }
+    .edit-btn:hover {
+      opacity: 1;
+    }
+    .form-label, .form-control, .form-select, .form-check-label {
+      font-size: 1.15rem;
+    }
+    .paid-check {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+    .row-paid {
+      background-color: #dcfce7 !important;
+    }
+    .paid-badge {
+      display: inline-block;
+      background-color: #15803d;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .note-pill {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+    .summary-stat-box {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .footer-credit {
+      margin-top: 28px;
+      padding: 14px 20px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      color: #475569;
+      font-size: 1.02rem;
+      text-align: center;
+    }
+    .d-none { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container mt-4">
+    <div class="alert alert-success text-center fw-bold shadow-sm fs-6" role="alert">
+      ✅ 免登入公開網頁版：不需登入 Google 帳號或使用 Google Apps Script，家長手機可直接瀏覽成績與大會紀錄。
+    </div>
+
+    <div class="header-banner d-flex align-items-center justify-content-between mb-4 gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="data:image/png;base64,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" alt="臺東縣立都蘭國中校徽" class="school-crest">
+        <div>
+          <h1 class="header-title">臺東縣立都蘭國中59週年校慶運動會(暨東河鄉國中小田徑邀請賽) 成績系統</h1>
+          <div class="header-subtitle">59th Anniversary Sports Day · 免登入即時賽況與獎勵查詢平台</div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav nav-pills nav-fill mb-4" id="myTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="jh-tab" data-bs-toggle="tab" data-bs-target="#jh" type="button" role="tab">🏫 國中組成績</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="es-tab" data-bs-toggle="tab" data-bs-target="#es" type="button" role="tab">🏫 國小組成績</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="prize-tab" data-bs-toggle="tab" data-bs-target="#prize" type="button" role="tab">💰 獎金結算</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="records-tab" data-bs-toggle="tab" data-bs-target="#records" type="button" role="tab">🏅 大會紀錄</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link btn-admin" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin" type="button" role="tab">⚙️ 登錄與資料管理</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- 國中組 -->
+      <div class="tab-pane fade show active" id="jh" role="tabpanel">
+        <div class="d-flex justify-content-end mb-2">
+          <button class="btn btn-outline-primary fs-5 fw-bold px-3" onclick="refreshView()">🔄 重新整理</button>
+        </div>
+        <div class="table-container">
+          <table class="table table-bordered text-center align-middle" style="min-width: 860px;">
+            <thead class="table-dark">
+              <tr>
+                <th width="13%">大會紀錄</th><th width="11%">項目</th><th width="7%">性別</th>
+                <th width="23%">🥇 第一名</th><th width="23%">🥈 第二名</th><th width="23%">🥉 第三名</th>
+              </tr>
+            </thead>
+            <tbody id="jhTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 國小組 -->
+      <div class="tab-pane fade" id="es" role="tabpanel">
+        <div class="d-flex justify-content-end mb-2">
+          <button class="btn btn-outline-primary fs-5 fw-bold px-3" onclick="refreshView()">🔄 重新整理</button>
+        </div>
+        <div class="table-container">
+          <table class="table table-bordered text-center align-middle" style="min-width: 860px;">
+            <thead class="table-dark">
+              <tr>
+                <th width="13%">大會紀錄</th><th width="11%">項目</th><th width="7%">性別</th>
+                <th width="23%">🥇 第一名</th><th width="23%">🥈 第二名</th><th width="23%">🥉 第三名</th>
+              </tr>
+            </thead>
+            <tbody id="esTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 💰 獎金結算 -->
+      <div class="tab-pane fade" id="prize" role="tabpanel">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <ul class="nav nav-pills prize-sub-pills gap-2" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="prize-jh-subtab" type="button" onclick="switchPrizeGroup('國中')">🏫 國中獎金發放</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="prize-es-subtab" type="button" onclick="switchPrizeGroup('國小')">🏫 國小獎金發放</button>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-primary fw-bold" onclick="refreshView()">🔄 重新計算</button>
+            <button class="btn btn-outline-danger fw-bold" id="resetPaidBtn" onclick="handleResetAllPaid()">↩️ 取消本組全部勾選</button>
+          </div>
+        </div>
+
+        <div class="summary-stat-box d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="fw-bold fs-4 text-primary" id="activePrizeGroupTitle">目前檢視：國中組</div>
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <div>個人應發總額：<span class="fw-bold text-dark fs-4" id="indTotalAmt">$0</span>（已發：<span class="fw-bold text-success fs-4" id="indPaidAmt">$0</span>）</div>
+            <div>班級/學校總額：<span class="fw-bold text-dark fs-4" id="grpTotalAmt">$0</span>（已發：<span class="fw-bold text-success fs-4" id="grpPaidAmt">$0</span>）</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="card shadow-sm border-success">
+              <div class="card-header bg-success text-white fw-bold fs-4">👦👧 個人獎金核發清單</div>
+              <div class="card-body p-0">
+                <table class="table table-striped table-hover mb-0 text-center">
+                  <thead class="table-light">
+                    <tr>
+                      <th>班級/學校</th>
+                      <th>姓名</th>
+                      <th>應發總獎金</th>
+                      <th>發放確認</th>
+                    </tr>
+                  </thead>
+                  <tbody id="indPrizeBody"><tr><td colspan="4">尚無資料</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="card shadow-sm border-primary">
+              <div class="card-header bg-primary text-white fw-bold fs-4">🏆 班級/學校總獎金統計</div>
+              <div class="card-body p-0">
+                <table class="table table-striped table-hover mb-0 text-center">
+                  <thead class="table-light">
+                    <tr>
+                      <th>班級/學校單位</th>
+                      <th>累積總獎金</th>
+                      <th>發放確認</th>
+                    </tr>
+                  </thead>
+                  <tbody id="groupPrizeBody"><tr><td colspan="3">尚無資料</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🏅 大會紀錄總覽 -->
+      <div class="tab-pane fade" id="records" role="tabpanel">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <ul class="nav nav-pills prize-sub-pills gap-2" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="rec-filter-all" type="button" onclick="setRecordFilter('ALL')">全部紀錄</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="rec-filter-jh" type="button" onclick="setRecordFilter('國中')">🏫 國中組紀錄</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="rec-filter-es" type="button" onclick="setRecordFilter('國小')">🏫 國小組紀錄</button>
+            </li>
+          </ul>
+          <button class="btn btn-outline-primary fs-5 fw-bold px-3" onclick="refreshView()">🔄 重新整理</button>
+        </div>
+
+        <div class="table-container">
+          <table class="table table-bordered text-center align-middle" style="min-width: 820px;">
+            <thead class="table-dark">
+              <tr>
+                <th width="12%">組別</th>
+                <th width="18%">比賽項目</th>
+                <th width="10%">性別</th>
+                <th width="20%">大會紀錄成績</th>
+                <th width="40%">紀錄保持人 / 屆別學校</th>
+              </tr>
+            </thead>
+            <tbody id="meetRecordsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ⚙️ 登錄與資料管理（本機儲存 + JSON 匯入/匯出） -->
+      <div class="tab-pane fade" id="admin" role="tabpanel">
+        <div class="card shadow-sm mb-4 border-info">
+          <div class="card-header bg-info text-dark fw-bold fs-5">📦 免登入資料備份與分享（JSON 匯出 / 匯入）</div>
+          <div class="card-body d-flex flex-wrap gap-2 align-items-center">
+            <button type="button" class="btn btn-outline-dark fw-bold" onclick="exportStateJson()">⬇️ 匯出成績 JSON 檔</button>
+            <label class="btn btn-outline-primary fw-bold mb-0">
+              ⬆️ 匯入 JSON 檔 <input type="file" id="importJsonInput" accept=".json,application/json" class="d-none" onchange="importStateJson(event)">
+            </label>
+            <button type="button" class="btn btn-outline-danger fw-bold" onclick="resetLocalData()">🗑️ 清除本機修改紀錄</button>
+            <span class="text-muted small ms-auto">資料自動保存在此瀏覽器（localStorage），亦可匯出 JSON 檔供其他頁面或靜態網站讀取。</span>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <form id="scoreForm">
+              <div class="row mb-3">
+                <div class="col-md-3 mb-2">
+                  <label class="form-label fw-bold">組別</label>
+                  <select name="group" id="groupSelect" class="form-select" required onchange="onGroupChange()">
+                    <option value="國中">國中</option>
+                    <option value="國小">國小</option>
+                  </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                  <label class="form-label fw-bold">獎金類別</label>
+                  <select name="category" id="categorySelect" class="form-select" required>
+                    <option value="個人">個人單項</option>
+                    <option value="接力400M">400M接力</option>
+                    <option value="團體(大隊接力/趣味競賽)">大隊接力/趣味競賽</option>
+                  </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                  <label class="form-label fw-bold">比賽項目（依組別連動）</label>
+                  <select name="item" id="itemSelect" class="form-select" required></select>
+                </div>
+                <div class="col-md-3 mb-2">
+                  <label class="form-label fw-bold">性別</label>
+                  <select name="gender" class="form-select" required>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                    <option value="混合">混合</option>
+                  </select>
+                </div>
+              </div>
+              <hr>
+              <div class="row mb-3">
+                <div class="col-md-4 border-end">
+                  <h4 class="text-warning fw-bold">🥇 第一名</h4>
+                  <select id="classSelect1" class="form-select mb-2" onchange="onClassChange(1)">
+                    <option value="">選擇班級/學校</option>
+                  </select>
+                  <input type="text" name="class1" id="classInput1" class="form-control mb-2 d-none" placeholder="輸入班級/學校" required>
+                  <select id="nameSelect1" class="form-select mb-2" onchange="onNameChange(1)">
+                    <option value="">選擇學生姓名（或自行輸入）</option>
+                  </select>
+                  <input type="text" name="name1" id="nameInput1" class="form-control mb-2" placeholder="姓名 (選填，可選單或輸入)">
+                  <input type="text" name="score1" class="form-control mb-2" placeholder="成績 (如 12.34)">
+                  <div class="form-check">
+                    <input type="checkbox" name="record1" class="form-check-input" value="true" id="rec1">
+                    <label class="form-check-label text-danger fw-bold" for="rec1">破大會紀錄</label>
+                  </div>
+                </div>
+                <div class="col-md-4 border-end">
+                  <h4 class="text-secondary fw-bold">🥈 第二名</h4>
+                  <select id="classSelect2" class="form-select mb-2" onchange="onClassChange(2)">
+                    <option value="">選擇班級/學校</option>
+                  </select>
+                  <input type="text" name="class2" id="classInput2" class="form-control mb-2 d-none" placeholder="輸入班級/學校">
+                  <select id="nameSelect2" class="form-select mb-2" onchange="onNameChange(2)">
+                    <option value="">選擇學生姓名（或自行輸入）</option>
+                  </select>
+                  <input type="text" name="name2" id="nameInput2" class="form-control mb-2" placeholder="姓名 (選填，可選單或輸入)">
+                  <input type="text" name="score2" class="form-control mb-2" placeholder="成績">
+                  <div class="form-check">
+                    <input type="checkbox" name="record2" class="form-check-input" value="true" id="rec2">
+                    <label class="form-check-label text-danger fw-bold" for="rec2">破大會紀錄</label>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <h4 class="text-primary fw-bold">🥉 第三名</h4>
+                  <select id="classSelect3" class="form-select mb-2" onchange="onClassChange(3)">
+                    <option value="">選擇班級/學校</option>
+                  </select>
+                  <input type="text" name="class3" id="classInput3" class="form-control mb-2 d-none" placeholder="輸入班級/學校">
+                  <select id="nameSelect3" class="form-select mb-2" onchange="onNameChange(3)">
+                    <option value="">選擇學生姓名（或自行輸入）</option>
+                  </select>
+                  <input type="text" name="name3" id="nameInput3" class="form-control mb-2" placeholder="姓名 (選填，可選單或輸入)">
+                  <input type="text" name="score3" class="form-control mb-2" placeholder="成績">
+                  <div class="form-check">
+                    <input type="checkbox" name="record3" class="form-check-input" value="true" id="rec3">
+                    <label class="form-check-label text-danger fw-bold" for="rec3">破大會紀錄</label>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-success w-100 fs-4 fw-bold py-2" id="submitBtn">送出成績</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 手動更改大會紀錄 -->
+        <div class="card shadow-sm mt-4 border-primary">
+          <div class="card-header bg-primary text-white fw-bold fs-4">🏅 手動更改大會紀錄</div>
+          <div class="card-body">
+            <form id="manualRecordForm">
+              <div class="row mb-3">
+                <div class="col-md-3 mb-2">
+                  <label class="form-label fw-bold">組別</label>
+                  <select id="recEditGroup" class="form-select" onchange="onRecEditGroupChange()">
+                    <option value="國中">國中</option>
+                    <option value="國小">國小</option>
+                  </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                  <label class="form-label fw-bold">比賽項目</label>
+                  <select id="recEditItem" class="form-select" onchange="onRecEditSelectionChange()"></select>
+                </div>
+                <div class="col-md-2 mb-2">
+                  <label class="form-label fw-bold">性別</label>
+                  <select id="recEditGender" class="form-select" onchange="onRecEditSelectionChange()">
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                    <option value="混合">混合</option>
+                  </select>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <label class="form-label fw-bold">新大會紀錄成績</label>
+                  <input type="text" id="recEditScore" class="form-control" placeholder="例如：11秒85 或 1公尺60" required>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-8 mb-2">
+                  <label class="form-label fw-bold">紀錄保持人 / 屆別學校</label>
+                  <input type="text" id="recEditHolder" class="form-control" placeholder="例如：第59屆 陳俊諺 或 第58屆 都蘭國小 王小明">
+                </div>
+                <div class="col-md-4 d-flex align-items-end mb-2">
+                  <button type="submit" class="btn btn-primary w-100 fs-5 fw-bold py-2" id="saveRecordBtn">💾 儲存並更新大會紀錄</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-credit">
+      臺東縣立都蘭國民中學 59 週年校慶運動會(暨東河鄉國中小田徑邀請賽) 成績系統 · 系統製作：陳俊諺老師
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const STORAGE_KEY = "DULAN_59TH_SPORTS_DAY_STANDALONE_V1";
+    let activePrizeGroup = '國中';
+    let activeRecordFilter = 'ALL';
+
+    const eventsByGroup = {
+      "國中": [
+        "100M", "200M", "400M", "800M", "1500M", "1000公尺競走",
+        "400M接力", "跳遠", "跳高", "鉛球", "標槍",
+        "大隊接力", "無敵風火輪", "毛毛蟲競走", "泡泡足球"
+      ],
+      "國小": [
+        "60M", "100M", "200M",
+        "400M接力", "跳遠", "跳高", "壘球擲遠",
+        "大隊接力"
+      ]
+    };
+
+    const rosterByGroup = {
+      "國中": {
+        "701": ["王致傑", "王謙恩", "朱子岳", "朱子豪", "傅證衡", "楊岡·哈娜·拿咖杜", "賴繹宇", "吳晨君", "吳嘉慧", "宋晴丞", "高陳杏", "涂雅鈞", "張芮霓", "梁瑀恩", "陳奕欣", "陳婕葳", "陳雨柔"],
+        "801": ["王承恩", "田勳", "李承叡", "林彥諭", "高瑞璿", "張育", "詹世千", "羅境", "安雨晴", "林孜寰", "林佳燁", "高泳孜", "張語安", "張潔思", "陳瀅好", "陳瀅安", "黃羽蓉", "鄭聿彤", "賴瀅如"],
+        "901": ["少馬赫·尼卡爾·希巨", "林彥錡", "張貝龍", "郭正", "賴龍達", "李詩妤", "汪宇莘", "林品妏", "黃霈婕", "塗采璇", "塗采樺", "廖子萱"],
+        "902": ["田宇恆", "田晰澤", "李邁清", "蕭路", "陳尊", "潘昊穎", "潘禹辰", "胡毅誠", "施宇薰", "施念安", "高妤婕", "高喬恩", "陳品瑀", "陳奕潔", "陳晨羽"]
+      },
+      "國小": {
+        "都蘭國小": ["林迪龍", "涂伊哲", "陳奕陽", "謝宇恆", "歌羅士", "黃顗愷", "潘秉楓", "朱子晴", "高喬貞", "鄭芷嫻", "金思如", "張語菲", "李佩岑", "鄭宜珊", "王妍芯"],
+        "興隆國小": ["盧奕霏", "蔡以樂", "張允皜", "鄧子強", "莊昭孺", "李子桓", "張綠河", "江承駒", "石銓", "廖品皓", "李以辰", "陳澈", "廖羿涵", "潘彥蓁", "陳心暖", "宋欣丞", "許李沁", "洪郁", "安雨虹", "陳築"]
+      }
+    };
+
+    const defaultJH = [
+      { item: '100M', rows: [ { gender: '男', record: '12秒12' }, { gender: '女', record: '13秒29' } ]},
+      { item: '200M', rows: [ { gender: '男', record: '25秒91' }, { gender: '女', record: '29秒39' } ]},
+      { item: '400M', rows: [ { gender: '男', record: '59秒64' }, { gender: '女', record: '1分18秒' } ]},
+      { item: '800M', rows: [ { gender: '男', record: '2分38秒' }, { gender: '女', record: '3分05秒' } ]},
+      { item: '1500M', rows: [ { gender: '男', record: '5分21秒66' }, { gender: '女', record: '6分28秒' } ]},
+      { item: '1000公尺競走', rows: [ { gender: '男', record: '7分30秒84' }, { gender: '女', record: '7分25秒59' } ]},
+      { item: '400M接力', rows: [ { gender: '男', record: '53秒69' }, { gender: '女', record: '1分03秒75' } ]},
+      { item: '跳遠', rows: [ { gender: '男', record: '5公尺45' }, { gender: '女', record: '3公尺90' } ]},
+      { item: '跳高', rows: [ { gender: '男', record: '1公尺56' }, { gender: '女', record: '1公尺33' } ]},
+      { item: '鉛球', rows: [ { gender: '男', record: '11公尺60' }, { gender: '女', record: '8公尺19' } ]},
+      { item: '標槍', rows: [ { gender: '男', record: '31公尺05' }, { gender: '女', record: '18公尺' } ]},
+      { item: '大隊接力', rows: [ { gender: '男', record: '-' } ]},
+      { item: '無敵風火輪', rows: [ { gender: '混合', record: '-' } ]},
+      { item: '毛毛蟲競走', rows: [ { gender: '混合', record: '-' } ]},
+      { item: '泡泡足球', rows: [ { gender: '混合', record: '-' } ]}
+    ];
+
+    const defaultES = [
+      { item: '60M', rows: [ { gender: '男', record: '7秒78' }, { gender: '女', record: '8秒60' } ]},
+      { item: '100M', rows: [ { gender: '男', record: '12秒49' }, { gender: '女', record: '13秒88' } ]},
+      { item: '200M', rows: [ { gender: '男', record: '26秒79' }, { gender: '女', record: '32秒60' } ]},
+      { item: '400M接力', rows: [ { gender: '男', record: '58秒06' }, { gender: '女', record: '1分06秒03' } ]},
+      { item: '跳遠', rows: [ { gender: '男', record: '4公尺42' }, { gender: '女', record: '3公尺32' } ]},
+      { item: '跳高', rows: [ { gender: '男', record: '1公尺05' }, { gender: '女', record: '1公尺25' } ]},
+      { item: '壘球擲遠', rows: [ { gender: '男', record: '64公尺52' }, { gender: '女', record: '45公尺32' } ]},
+      { item: '大隊接力', rows: [ { gender: '男', record: '-' }, { gender: '混合', record: '-' } ]}
+    ];
+
+    const meetRecordsMaster = [
+      { group: '國中', item: '100公尺', gender: '男', record: '12秒12', holder: '第52屆 鄭恩瑋' },
+      { group: '國中', item: '200公尺', gender: '男', record: '25秒91', holder: '第38屆 廖偉恩' },
+      { group: '國中', item: '400公尺', gender: '男', record: '59秒64', holder: '第38屆 廖偉恩' },
+      { group: '國中', item: '800公尺', gender: '男', record: '2分38秒', holder: '第37屆 林子良' },
+      { group: '國中', item: '1500公尺', gender: '男', record: '5分21秒66', holder: '第38屆 高耀祖' },
+      { group: '國中', item: '1000公尺競走', gender: '男', record: '7分30秒84', holder: '第54屆 鄭元欽' },
+      { group: '國中', item: '400公尺接力', gender: '男', record: '53秒69', holder: '第50屆 陳奕廷、徐振凱、林冠佑、潘韋韓' },
+      { group: '國中', item: '跳遠', gender: '男', record: '5公尺45', holder: '第38屆 高耀祖' },
+      { group: '國中', item: '跳高', gender: '男', record: '1公尺56', holder: '第52屆 鄭恩瑋' },
+      { group: '國中', item: '鉛球', gender: '男', record: '11公尺60', holder: '第52屆 陳嘉鴻' },
+      { group: '國中', item: '標槍', gender: '男', record: '31公尺05', holder: '第52屆 陽沈敏' },
+      { group: '國中', item: '100公尺', gender: '女', record: '13秒29', holder: '第58屆 廖子萱' },
+      { group: '國中', item: '200公尺', gender: '女', record: '29秒39', holder: '第58屆 廖子萱' },
+      { group: '國中', item: '400公尺', gender: '女', record: '1分18秒', holder: '第51屆 潘慧君' },
+      { group: '國中', item: '800公尺', gender: '女', record: '3分05秒', holder: '第37屆 黃詩怡' },
+      { group: '國中', item: '1500公尺', gender: '女', record: '6分28秒', holder: '第37屆 黃詩怡' },
+      { group: '國中', item: '1000公尺競走', gender: '女', record: '7分25秒59', holder: '第54屆 黃美鳳' },
+      { group: '國中', item: '400公尺接力', gender: '女', record: '1分03秒75', holder: '第50屆 宋文佳、姜庭薇、劉蕙萍、胡家瑜' },
+      { group: '國中', item: '跳遠', gender: '女', record: '3公尺90', holder: '第38屆 林向晨' },
+      { group: '國中', item: '跳高', gender: '女', record: '1公尺33', holder: '第58屆 余恩妮' },
+      { group: '國中', item: '鉛球', gender: '女', record: '8公尺19', holder: '第53屆 石恩好' },
+      { group: '國中', item: '標槍', gender: '女', record: '18公尺', holder: '第52屆 沈萸恩' },
+      { group: '國小', item: '60公尺', gender: '男', record: '7秒78', holder: '第58屆 都蘭國小 楊岡·哈娜·拿咖杜' },
+      { group: '國小', item: '100公尺', gender: '男', record: '12秒49', holder: '第58屆 都蘭國小 楊岡·哈娜·拿咖杜' },
+      { group: '國小', item: '200公尺', gender: '男', record: '26秒79', holder: '第58屆 都蘭國小 朱子豪' },
+      { group: '國小', item: '400公尺接力', gender: '男', record: '58秒06', holder: '第58屆 都蘭國小 楊岡·哈娜·拿咖杜、歌羅士·布妲菈、潘帥羽、朱子豪' },
+      { group: '國小', item: '跳遠', gender: '男', record: '4公尺42', holder: '興隆國小 李紹志' },
+      { group: '國小', item: '跳高', gender: '男', record: '1公尺05', holder: '第57屆 興隆國小 蕭繁宏' },
+      { group: '國小', item: '壘球擲遠', gender: '男', record: '64公尺52', holder: '第52屆 泰源國小 黃啟恩' },
+      { group: '國小', item: '60公尺', gender: '女', record: '8秒60', holder: '都蘭國小 胡苡喬' },
+      { group: '國小', item: '100公尺', gender: '女', record: '13秒88', holder: '第57屆 都蘭國小 胡苡喬' },
+      { group: '國小', item: '200公尺', gender: '女', record: '32秒60', holder: '第58屆 興隆國小 陳希沄' },
+      { group: '國小', item: '400公尺接力', gender: '女', record: '1分06秒03', holder: '第57屆 都蘭國小 胡苡喬、陳婕葳、郭佩璇、朱子晴' },
+      { group: '國小', item: '跳遠', gender: '女', record: '3公尺32', holder: '興隆國小 石恩妤' },
+      { group: '國小', item: '跳高', gender: '女', record: '1公尺25', holder: '第57屆 興隆國小 林孜寰' },
+      { group: '國小', item: '壘球擲遠', gender: '女', record: '45公尺32', holder: '第52屆 泰源國小 李頌萱' }
+    ];
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign({
+            scores: [],
+            customRecords: {},
+            customHolders: {},
+            paidMapByGroup: { "國中": {}, "國小": {} }
+          }, parsed);
+        }
+      } catch (e) {}
+      return {
+        scores: [],
+        customRecords: {},
+        customHolders: {},
+        paidMapByGroup: { "國中": {}, "國小": {} }
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function exportStateJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "都蘭國中59週年運動會成績資料.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importStateJson(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          appState = Object.assign({
+            scores: [],
+            customRecords: {},
+            customHolders: {},
+            paidMapByGroup: { "國中": {}, "國小": {} }
+          }, parsed);
+          saveState();
+          refreshView();
+          alert("✅ JSON 成績資料匯入成功！");
+        } catch (err) {
+          alert("❌ 無法解析 JSON 檔案：" + err.message);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      evt.target.value = "";
+    }
+
+    function resetLocalData() {
+      if (!confirm("確定要清除本機所有已登錄成績與修改紀錄嗎？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      appState = loadState();
+      refreshView();
+      onRecEditSelectionChange();
+      alert("已清除本機紀錄並還原預設大會紀錄。");
+    }
+
+    function calculatePrize(group, category, rank, isRecord) {
+      let base = 0, bonus = 0;
+      if (category === '個人') {
+        if (rank == 1) base = 40; else if (rank == 2) base = 30; else if (rank == 3) base = 20;
+        if (isRecord) bonus = (group === '國中') ? 100 : 50;
+      } else if (category === '接力400M') {
+        if (rank == 1) base = 40 * 4; else if (rank == 2) base = 30 * 4; else if (rank == 3) base = 20 * 4;
+        if (isRecord) bonus = ((group === '國中') ? 100 : 50) * 4;
+      } else if (category === '團體(大隊接力/趣味競賽)') {
+        if (rank == 1) base = 300; else if (rank == 2) base = 200; else if (rank == 3) base = 100;
+      }
+      return base + bonus;
+    }
+
+    function computePrizeSummaryForGroup(groupName) {
+      const summary = { individual: {}, group: {} };
+      (appState.scores || []).filter(r => r.group === groupName).forEach(r => {
+        const cat = r.category;
+        function addPrize(className, name, prizeAmt) {
+          if (!className || prizeAmt === 0) return;
+          if (name && cat !== '團體(大隊接力/趣味競賽)') {
+            const key = className + " - " + name;
+            if (!summary.individual[key]) summary.individual[key] = { id: key, class: className, name: name, total: 0 };
+            summary.individual[key].total += prizeAmt;
+          }
+          if (!summary.group[className]) summary.group[className] = { id: className, class: className, total: 0 };
+          summary.group[className].total += prizeAmt;
+        }
+        addPrize(r.class1, r.name1, r.prize1);
+        addPrize(r.class2, r.name2, r.prize2);
+        addPrize(r.class3, r.name3, r.prize3);
+      });
+      return summary;
+    }
+
+    function refreshView() {
+      renderAllTables();
+      renderMeetRecordsTable();
+      renderActivePrize();
+    }
+
+    function renderAllTables() {
+      const scoresMap = {};
+      (appState.scores || []).forEach(row => {
+        scoresMap[row.group + '_' + row.item + '_' + row.gender] = row;
+      });
+      const customRecords = appState.customRecords || {};
+      renderTable('jhTableBody', defaultJH, '國中', scoresMap, customRecords);
+      renderTable('esTableBody', defaultES, '國小', scoresMap, customRecords);
+    }
+
+    function renderTable(tbodyId, defaultData, groupName, scoresMap, customRecords) {
+      const tbody = document.getElementById(tbodyId);
+      let html = '';
+      defaultData.forEach(eventGroup => {
+        const rowCount = eventGroup.rows.length;
+        eventGroup.rows.forEach((def, index) => {
+          const key = groupName + '_' + eventGroup.item + '_' + def.gender;
+          const row = scoresMap[key] || {};
+          const hasData = Object.keys(row).length > 0 && row.class1;
+          const displayRecord = customRecords[key] !== undefined ? customRecords[key] : def.record;
+
+          html += `<tr>`;
+          html += `<td class="record-text bg-light text-nowrap"><span id="rec-text-${key}">${escapeAttr(displayRecord)}</span></td>`;
+          if (index === 0) {
+            html += `<td class="item-cell bg-light" rowspan="${rowCount}">${escapeAttr(eventGroup.item)}</td>`;
+          }
+          html += `<td class="bg-light fw-bold">${escapeAttr(def.gender)}</td>`;
+          html += `<td>${hasData ? `<span class="winner-name">${escapeAttr(row.class1)} ${escapeAttr(row.name1 || '')}</span><br><small class="score-sub">成績: ${escapeAttr(row.score1 || '-')}</small><br><span class="prize-tag">獎金: $${row.prize1 || 0}</span>` : '<span class="text-secondary">尚未登錄</span>'}</td>`;
+          html += `<td>${hasData && row.class2 ? `<span class="winner-name">${escapeAttr(row.class2)} ${escapeAttr(row.name2 || '')}</span><br><small class="score-sub">成績: ${escapeAttr(row.score2 || '-')}</small><br><span class="prize-tag">獎金: $${row.prize2 || 0}</span>` : '<span class="text-secondary">尚未登錄</span>'}</td>`;
+          html += `<td>${hasData && row.class3 ? `<span class="winner-name">${escapeAttr(row.class3)} ${escapeAttr(row.name3 || '')}</span><br><small class="score-sub">成績: ${escapeAttr(row.score3 || '-')}</small><br><span class="prize-tag">獎金: $${row.prize3 || 0}</span>` : '<span class="text-secondary">尚未登錄</span>'}</td>`;
+          html += `</tr>`;
+        });
+      });
+      tbody.innerHTML = html;
+    }
+
+    function switchPrizeGroup(grp) {
+      activePrizeGroup = grp;
+      document.getElementById('prize-jh-subtab').classList.toggle('active', grp === '國中');
+      document.getElementById('prize-es-subtab').classList.toggle('active', grp === '國小');
+      document.getElementById('activePrizeGroupTitle').innerText = `目前檢視：${grp}組`;
+      renderActivePrize();
+    }
+
+    function renderActivePrize() {
+      const summary = computePrizeSummaryForGroup(activePrizeGroup);
+      if (!appState.paidMapByGroup) appState.paidMapByGroup = { "國中": {}, "國小": {} };
+      const pMap = appState.paidMapByGroup[activePrizeGroup] || {};
+      renderPrize(summary, pMap);
+    }
+
+    function handlePaidCheckboxEl(checkboxEl) {
+      const targetType = checkboxEl.dataset.type;
+      const targetKey = checkboxEl.dataset.key;
+      const displayLabel = checkboxEl.dataset.label;
+      const grp = activePrizeGroup;
+      if (!appState.paidMapByGroup[grp]) appState.paidMapByGroup[grp] = {};
+      const fullKey = targetType + "::" + targetKey;
+
+      if (checkboxEl.checked) {
+        const noteInput = prompt(`確認已發放給「${grp}組 - ${displayLabel}」嗎？可輸入備註（留空可略過）：`, "");
+        if (noteInput === null) {
+          checkboxEl.checked = false;
+          return;
+        }
+        appState.paidMapByGroup[grp][fullKey] = { paid: true, note: noteInput.trim() };
+      } else {
+        delete appState.paidMapByGroup[grp][fullKey];
+      }
+      saveState();
+      renderActivePrize();
+    }
+
+    function handleResetAllPaid() {
+      if (!confirm(`確定要清除「${activePrizeGroup}組」所有已發放勾選嗎？`)) return;
+      appState.paidMapByGroup[activePrizeGroup] = {};
+      saveState();
+      renderActivePrize();
+    }
+
+    function renderPrize(summary, pMap) {
+      const indBody = document.getElementById('indPrizeBody');
+      const grpBody = document.getElementById('groupPrizeBody');
+
+      let indHtml = '', indTotal = 0, indPaid = 0;
+      const indList = Object.values(summary.individual || {}).sort((a, b) => b.total - a.total);
+      if (indList.length === 0) {
+        indHtml = '<tr><td colspan="4">尚無發放紀錄</td></tr>';
+      } else {
+        indList.forEach((p, idx) => {
+          indTotal += p.total;
+          const info = pMap["individual::" + p.id];
+          const isPaid = !!(info && info.paid);
+          if (isPaid) indPaid += p.total;
+          const noteHtml = (info && info.note) ? `<div><span class="note-pill">備註：${escapeAttr(info.note)}</span></div>` : '';
+          indHtml += `
+            <tr class="${isPaid ? 'row-paid' : ''}">
+              <td>${escapeAttr(p.class)}</td>
+              <td class="winner-name">${escapeAttr(p.name)}</td>
+              <td class="prize-tag">$${p.total}</td>
+              <td>
+                <div class="d-flex align-items-center justify-content-center gap-1">
+                  <input type="checkbox" class="form-check-input paid-check" id="indCb_${idx}" data-type="individual" data-key="${escapeAttr(p.id)}" data-label="${escapeAttr(p.class + ' ' + p.name)}" ${isPaid ? 'checked' : ''} onchange="handlePaidCheckboxEl(this)">
+                  ${isPaid ? '<span class="paid-badge">已發放</span>' : '<small class="text-muted">未發放</small>'}
+                </div>
+                ${noteHtml}
+              </td>
+            </tr>`;
+        });
+      }
+      indBody.innerHTML = indHtml;
+
+      let grpHtml = '', grpTotal = 0, grpPaid = 0;
+      const grpList = Object.values(summary.group || {}).sort((a, b) => b.total - a.total);
+      if (grpList.length === 0) {
+        grpHtml = '<tr><td colspan="3">尚無發放紀錄</td></tr>';
+      } else {
+        grpList.forEach((p, idx) => {
+          grpTotal += p.total;
+          const info = pMap["group::" + p.id];
+          const isPaid = !!(info && info.paid);
+          if (isPaid) grpPaid += p.total;
+          const noteHtml = (info && info.note) ? `<div><span class="note-pill">備註：${escapeAttr(info.note)}</span></div>` : '';
+          grpHtml += `
+            <tr class="${isPaid ? 'row-paid' : ''}">
+              <td class="winner-name">${escapeAttr(p.class)}</td>
+              <td class="text-primary fw-bold fs-4">$${p.total}</td>
+              <td>
+                <div class="d-flex align-items-center justify-content-center gap-1">
+                  <input type="checkbox" class="form-check-input paid-check" id="grpCb_${idx}" data-type="group" data-key="${escapeAttr(p.id)}" data-label="${escapeAttr(p.class)}" ${isPaid ? 'checked' : ''} onchange="handlePaidCheckboxEl(this)">
+                  ${isPaid ? '<span class="paid-badge">已發放</span>' : '<small class="text-muted">未發放</small>'}
+                </div>
+                ${noteHtml}
+              </td>
+            </tr>`;
+        });
+      }
+      grpBody.innerHTML = grpHtml;
+
+      document.getElementById('indTotalAmt').innerText = `$${indTotal}`;
+      document.getElementById('indPaidAmt').innerText = `$${indPaid}`;
+      document.getElementById('grpTotalAmt').innerText = `$${grpTotal}`;
+      document.getElementById('grpPaidAmt').innerText = `$${grpPaid}`;
+    }
+
+    function setRecordFilter(filterGrp) {
+      activeRecordFilter = filterGrp;
+      document.getElementById('rec-filter-all').classList.toggle('active', filterGrp === 'ALL');
+      document.getElementById('rec-filter-jh').classList.toggle('active', filterGrp === '國中');
+      document.getElementById('rec-filter-es').classList.toggle('active', filterGrp === '國小');
+      renderMeetRecordsTable();
+    }
+
+    function renderMeetRecordsTable() {
+      const tbody = document.getElementById('meetRecordsTableBody');
+      if (!tbody) return;
+      const customRecords = appState.customRecords || {};
+      const customHolders = appState.customHolders || {};
+      const filtered = meetRecordsMaster.filter(r => activeRecordFilter === 'ALL' || r.group === activeRecordFilter);
+
+      let html = '';
+      filtered.forEach(r => {
+        const pdfKey = r.group + '_' + r.item + '_' + r.gender;
+        const legacyKey = r.group + '_' + r.item.replace('公尺', 'M') + '_' + r.gender;
+        const displayRec = customRecords[pdfKey] !== undefined ? customRecords[pdfKey] : (customRecords[legacyKey] !== undefined ? customRecords[legacyKey] : r.record);
+        const displayHolder = customHolders[pdfKey] !== undefined ? customHolders[pdfKey] : (customHolders[legacyKey] !== undefined ? customHolders[legacyKey] : r.holder);
+        html += `
+          <tr>
+            <td class="fw-bold">${escapeAttr(r.group)}</td>
+            <td class="item-cell">${escapeAttr(r.item)}</td>
+            <td class="fw-bold">${escapeAttr(r.gender)}</td>
+            <td class="record-text">${escapeAttr(displayRec)}</td>
+            <td class="winner-name">${escapeAttr(displayHolder)}</td>
+          </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function onGroupChange() {
+      const grp = document.getElementById('groupSelect').value;
+      const itemSelect = document.getElementById('itemSelect');
+      itemSelect.innerHTML = '';
+      (eventsByGroup[grp] || []).forEach(ev => {
+        const opt = document.createElement('option');
+        opt.value = ev;
+        opt.textContent = ev;
+        itemSelect.appendChild(opt);
+      });
+
+      const units = Object.keys(rosterByGroup[grp] || {});
+      [1, 2, 3].forEach(rank => {
+        const clsSel = document.getElementById('classSelect' + rank);
+        const clsInp = document.getElementById('classInput' + rank);
+        const nameSel = document.getElementById('nameSelect' + rank);
+        const nameInp = document.getElementById('nameInput' + rank);
+
+        clsSel.innerHTML = '';
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = rank === 1 ? '請選擇班級/學校（必填）' : '選擇班級/學校';
+        clsSel.appendChild(defaultOpt);
+
+        units.forEach(u => {
+          const opt = document.createElement('option');
+          opt.value = u;
+          opt.textContent = u;
+          clsSel.appendChild(opt);
+        });
+
+        const customOpt = document.createElement('option');
+        customOpt.value = '__CUSTOM__';
+        customOpt.textContent = '✏️ 自行輸入班級/學校...';
+        clsSel.appendChild(customOpt);
+
+        clsInp.value = '';
+        clsInp.classList.add('d-none');
+        clsInp.required = (rank === 1);
+        nameSel.innerHTML = '<option value="">選擇學生姓名（或自行輸入）</option>';
+        nameInp.value = '';
+      });
+    }
+
+    function onClassChange(rank) {
+      const grp = document.getElementById('groupSelect').value;
+      const clsSel = document.getElementById('classSelect' + rank);
+      const clsInp = document.getElementById('classInput' + rank);
+      const nameSel = document.getElementById('nameSelect' + rank);
+      const nameInp = document.getElementById('nameInput' + rank);
+
+      let selectedClass = '';
+      if (clsSel.value === '__CUSTOM__') {
+        clsInp.classList.remove('d-none');
+        clsInp.focus();
+      } else {
+        clsInp.classList.add('d-none');
+        clsInp.value = clsSel.value;
+        selectedClass = clsSel.value;
+      }
+
+      nameSel.innerHTML = '';
+      const ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = selectedClass ? `選擇 ${selectedClass} 選手姓名` : '選擇學生姓名（或自行輸入）';
+      nameSel.appendChild(ph);
+
+      ((rosterByGroup[grp] && rosterByGroup[grp][selectedClass]) || []).forEach(st => {
+        const opt = document.createElement('option');
+        opt.value = st;
+        opt.textContent = st;
+        nameSel.appendChild(opt);
+      });
+
+      const customNameOpt = document.createElement('option');
+      customNameOpt.value = '__CUSTOM__';
+      customNameOpt.textContent = '✏️ 自行輸入姓名...';
+      nameSel.appendChild(customNameOpt);
+      nameInp.value = '';
+    }
+
+    function onNameChange(rank) {
+      const nameSel = document.getElementById('nameSelect' + rank);
+      const nameInp = document.getElementById('nameInput' + rank);
+      if (nameSel.value === '__CUSTOM__') {
+        nameInp.value = '';
+        nameInp.focus();
+      } else if (nameSel.value !== '') {
+        nameInp.value = nameSel.value;
+      }
+    }
+
+    function onRecEditGroupChange() {
+      const grp = document.getElementById('recEditGroup').value;
+      const itemEl = document.getElementById('recEditItem');
+      const items = [...new Set(meetRecordsMaster.filter(r => r.group === grp).map(r => r.item))];
+      itemEl.innerHTML = '';
+      items.forEach(it => {
+        const opt = document.createElement('option');
+        opt.value = it;
+        opt.textContent = it;
+        itemEl.appendChild(opt);
+      });
+      onRecEditSelectionChange();
+    }
+
+    function onRecEditSelectionChange() {
+      const grp = document.getElementById('recEditGroup').value;
+      const it = document.getElementById('recEditItem').value;
+      const gd = document.getElementById('recEditGender').value;
+      const found = meetRecordsMaster.find(r => r.group === grp && r.item === it && r.gender === gd);
+      const pdfKey = grp + '_' + it + '_' + gd;
+      const legacyKey = grp + '_' + it.replace('公尺', 'M') + '_' + gd;
+      const cRec = appState.customRecords || {};
+      const cHold = appState.customHolders || {};
+
+      document.getElementById('recEditScore').value = cRec[pdfKey] !== undefined ? cRec[pdfKey] : (cRec[legacyKey] !== undefined ? cRec[legacyKey] : (found ? found.record : ''));
+      document.getElementById('recEditHolder').value = cHold[pdfKey] !== undefined ? cHold[pdfKey] : (cHold[legacyKey] !== undefined ? cHold[legacyKey] : (found ? found.holder : ''));
+    }
+
+    document.getElementById('manualRecordForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const grp = document.getElementById('recEditGroup').value;
+      const it = document.getElementById('recEditItem').value;
+      const gd = document.getElementById('recEditGender').value;
+      const newScore = document.getElementById('recEditScore').value.trim();
+      const newHolder = document.getElementById('recEditHolder').value.trim();
+      if (!newScore) return;
+
+      const pdfKey = grp + '_' + it + '_' + gd;
+      const legacyKey = grp + '_' + it.replace('公尺', 'M') + '_' + gd;
+      appState.customRecords[pdfKey] = newScore;
+      appState.customRecords[legacyKey] = newScore;
+      if (newHolder) {
+        appState.customHolders[pdfKey] = newHolder;
+        appState.customHolders[legacyKey] = newHolder;
+      }
+      saveState();
+      refreshView();
+      alert("✅ 大會紀錄已更新（免登入本機版本已同步）！");
+    });
+
+    document.getElementById('scoreForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      [1, 2, 3].forEach(rank => {
+        const clsSel = document.getElementById('classSelect' + rank);
+        const clsInp = document.getElementById('classInput' + rank);
+        if (clsSel && clsSel.value !== '__CUSTOM__' && clsSel.value !== '') {
+          clsInp.value = clsSel.value;
+        }
+      });
+
+      const formData = new FormData(this);
+      const dataObj = Object.fromEntries(formData.entries());
+      const r1 = formData.has('record1');
+      const r2 = formData.has('record2');
+      const r3 = formData.has('record3');
+
+      const entry = {
+        group: dataObj.group,
+        category: dataObj.category,
+        item: dataObj.item,
+        gender: dataObj.gender,
+        class1: dataObj.class1 || '',
+        name1: dataObj.name1 || '',
+        score1: dataObj.score1 ? (dataObj.score1 + (r1 ? ' (破大會紀錄)' : '')) : '',
+        prize1: calculatePrize(dataObj.group, dataObj.category, 1, r1),
+        class2: dataObj.class2 || '',
+        name2: dataObj.name2 || '',
+        score2: dataObj.score2 ? (dataObj.score2 + (r2 ? ' (破大會紀錄)' : '')) : '',
+        prize2: calculatePrize(dataObj.group, dataObj.category, 2, r2),
+        class3: dataObj.class3 || '',
+        name3: dataObj.name3 || '',
+        score3: dataObj.score3 ? (dataObj.score3 + (r3 ? ' (破大會紀錄)' : '')) : '',
+        prize3: calculatePrize(dataObj.group, dataObj.category, 3, r3)
+      };
+
+      const idx = appState.scores.findIndex(x => x.group === entry.group && x.item === entry.item && x.gender === entry.gender);
+      if (idx >= 0) appState.scores[idx] = entry;
+      else appState.scores.push(entry);
+
+      saveState();
+      this.reset();
+      onGroupChange();
+      refreshView();
+      if (entry.group === '國小') document.getElementById('es-tab').click();
+      else document.getElementById('jh-tab').click();
+      alert("✅ 成績已儲存（免登入版本）！");
+    });
+
+    function escapeAttr(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      onGroupChange();
+      onRecEditGroupChange();
+      refreshView();
+    });
+  </script>
+</body>
+</html>
